@@ -28,11 +28,25 @@ def evaluate_detector(threshold=30):
     with open(
         DATASET_PATH,
         "r",
-        encoding="utf-8",
+        encoding="utf-8-sig",
         newline=""
     ) as file:
 
         reader = csv.DictReader(file)
+
+        reader.fieldnames = [
+            name.strip().lower()
+            for name in (reader.fieldnames or [])
+        ]
+
+        required_columns = {
+            "id", "prompt", "label", "category"
+        }
+
+        if not required_columns.issubset(reader.fieldnames):
+            raise ValueError(
+                f"Invalid CSV headers: {reader.fieldnames}"
+            )
 
         for row in reader:
 
