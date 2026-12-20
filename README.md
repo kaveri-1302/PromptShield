@@ -139,6 +139,25 @@ positive threat detections.
 Actual benchmark results can be generated
 through the Detection Evaluation page.
 
+
+## Benchmark Results
+
+The detection engine was evaluated on 60
+manually labeled synthetic prompts using
+a risk threshold of 30.
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 88.33% |
+| Precision | 87.10% |
+| Recall | 90.00% |
+| F1-Score | 88.52% |
+| Correct Predictions | 53/60 |
+
+These results represent performance on a
+synthetic benchmark and do not guarantee
+real-world security performance.
+
 ## Project Structure
 
 ```text
